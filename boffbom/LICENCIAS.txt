@@ -14,7 +14,7 @@ VOCES
   (https://creativecommons.org/licenses/by/3.0/). https://opengameart.org/content/announcer-kill-sounds
 - Narrador en español (rachas, «¡A pelear!», victoria y derrota): voz «Murdock», generada con ElevenLabs
   (elevenlabs.io) y procesada.
-- Nombres de mapas y avisos de recompensas: generados con Piper (voz es_MX "ald", conjunto de datos bajo Unlicense) y procesados.
+- Nombres de mapas y avisos de radio (recompensas, vidas): generados con Piper (voz es_MX "ald", conjunto de datos bajo Unlicense) y procesados.
 
 EFECTOS DE SONIDO
 - Disparos: The Free Firearm Sound Library. CC0 1.0.
@@ -24,6 +24,9 @@ EFECTOS DE SONIDO
 - "100 CC0 SFX", "100 CC0 SFX #2" y "40 CC0 water / splash / slime SFX", de rubberduck. CC0 1.0. OpenGameArt.org
 - Explosiones, lanzacohetes y latido: mezclas propias hechas con sonidos de Kenney y de The Free Firearm
   Sound Library más síntesis.
+- Ambiente de cada mapa y sonidos añadidos en la versión 1.10 (armas nuevas, jetpack, interfaz, avisos y sonidos de baja):
+  mezclas propias hechas con los paquetes anteriores (Kenney, "100 CC0 SFX #2", "40 CC0 water / splash / slime SFX"
+  y The Free Firearm Sound Library) más síntesis.
 
 TIPOGRAFÍAS (incluidas dentro del juego)
 - Russo One. Copyright (c) 2011-2012, Jovanny Lemonad (jovanny.ru), with Reserved Font Name "Russo". Sin modificar (solo convertida a WOFF2).
