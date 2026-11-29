@@ -524,6 +524,7 @@
   $('#gStart').addEventListener('click', () => gotoStep(-1, false));
   $('#gEnd').addEventListener('click', () => gotoStep(N - 1, false));
 
+  let expOut = null;
   function setMode(m) {
     if (st.mode === m) return;
     st.mode = m;
@@ -531,6 +532,8 @@
     $('#mGuia').classList.toggle('on', m === 'guia'); $('#mGuia').setAttribute('aria-pressed', m === 'guia');
     if (iso) setIso(null);
     if (m === 'guia') {
+      /* la guía arma y desarma piezas a su manera: guardamos cómo estaba el motor en Explorar */
+      expOut = new Set(parts.filter((p) => p.state === 'out').map((p) => p.id));
       select(null);
       setPlaying(false);
       if (st.ex) setExplode(0, false);
@@ -540,6 +543,10 @@
       glow = null;
       if (g) parts.forEach((p) => { if (g.has(p.id)) paint(p); });
       setXray(false);
+      /* al volver a Explorar, el motor queda como estaba antes de entrar a la guía */
+      parts.forEach((p) => setState(p, expOut && expOut.has(p.id) ? 'out' : 'in', false));
+      counts();
+      fit(box0, 'iso', true);
     }
     panels();
   }
