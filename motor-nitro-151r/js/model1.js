@@ -410,8 +410,8 @@ const TR = {"caseOut":[[89.1,50.0],[84.0,55.4],[77.7,57.3],[68.6,65.2],[61.6,70.
   });
   add({
     id: 'pin_primario', n: 'Piñón primario', ref: 'FJA22621A0A00', fig: 9, sys: 'cig', ex: [205, 0, 0], tq: '40–55 N·m (lo aprieta la tuerca del filtro centrífugo)',
-    note: 'Mueve la corona del clutch.',
-    build: () => piv(0, 0, 'crank', mesh(gearX(21, 1.75, 62, 76, 11), 'gear'))
+    note: 'Mueve la corona del clutch. 22 dientes; relación primaria 69/22 = 3,136 (dato de la familia Honda 57,3×57,8 mm).',
+    build: () => piv(0, 0, 'crank', mesh(gearX(22, 1.73, 62, 76, 11), 'gear'))
   });
   /* punto de sincronización pintado sobre un engranaje: queda en la línea de centros cuando el motor está en PMS */
   function markDot(key, extra, r, x) {

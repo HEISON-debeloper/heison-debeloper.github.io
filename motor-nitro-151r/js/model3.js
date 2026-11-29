@@ -19,9 +19,9 @@
   });
   add({
     id: 'corona', n: 'Corona del clutch', ref: 'FJA22110A4A00', fig: 5, sys: 'clu', ex: CL(255),
-    note: 'Su dentado engrana con el piñón primario del cigüeñal. En sus ranuras entran los discos de fricción.',
+    note: 'Su dentado (69 dientes) engrana con el piñón primario del cigüeñal (22). En sus ranuras entran los discos de fricción.',
     build() {
-      const parts = [gearX(69, 1.75, 62, 72, 11.6), rX(54, 11.6, 72, 76, 0, 0, 40)];
+      const parts = [gearX(69, 1.73, 62, 72, 11.6), rX(54, 11.6, 72, 76, 0, 0, 40)];
       for (let i = 0; i < 12; i++) {
         const a0 = i * 30 * D;
         parts.push(eX(shp(arcPts(0, 0, 54, a0 + 4 * D, a0 + 22 * D, 6).concat(arcPts(0, 0, 50.5, a0 + 22 * D, a0 + 4 * D, 6))), 76, 104));

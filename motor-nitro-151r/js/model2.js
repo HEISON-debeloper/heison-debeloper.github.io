@@ -317,14 +317,14 @@
   add({
     id: 'eje_clutch', n: 'Eje clutch (primario)', ref: 'FJA23610A0A00', fig: 10, sys: 'caja', ex: TEX,
     note: 'Recibe el giro del clutch. La primera viene tallada en el eje. Entra a la carcasa junto con el eje de salida.',
-    build: () => piv(MS.y, MS.z, 'main', mesh(merge(cX(8, -34, 100, 0, 0), cX(6, -44, -34, 0, 0, 16), cX(8.5, 32, 44, 0, 0), gearX(12, 2, 22, 30, 0),
+    build: () => piv(MS.y, MS.z, 'main', mesh(merge(cX(8, -34, 100, 0, 0), cX(6, -44, -34, 0, 0, 16), cX(8.5, 32, 44, 0, 0), gearX(13, 1.736, 22, 30, 0),
       gearX(16, 1.05, -6, 10, 0, 0.9), gearX(15, 1.15, 77, 100, 0, 0.9), cX(6, 100, 107, 0, 0, 16)), 'steel'))
   });
-  mAdd('pin2_ec', 'Piñón de 2.ª, eje clutch', 'FJA23621A0A00', 'main', MS.y, MS.z, TEX, -26, () => gearX(16, 2, -30, -22, 8));
-  mAdd('pin3_ec', 'Piñón de 3.ª, eje clutch', 'FJA23631A1A00', 'main', MS.y, MS.z, TEX, 0, () => merge(gearX(19, 2, -4, 4, 8.6), collar(4, 9, 8.6)), { note: 'Deslizante: lo mueve una horquilla.' });
-  mAdd('pin4_ec', 'Piñón de 4.ª, eje clutch', 'FJA23641A1A00', 'main', MS.y, MS.z, TEX, 13, () => gearX(22, 2, 9, 17, 10.5));
+  mAdd('pin2_ec', 'Piñón de 2.ª, eje clutch (19 dientes)', 'FJA23621A0A00', 'main', MS.y, MS.z, TEX, -26, () => gearX(19, 1.736, -30, -22, 8));
+  mAdd('pin3_ec', 'Piñón de 3.ª, eje clutch (23 dientes)', 'FJA23631A1A00', 'main', MS.y, MS.z, TEX, 0, () => merge(gearX(23, 1.736, -4, 4, 8.6), collar(4, 9, 8.6)), { note: 'Deslizante: lo mueve una horquilla.' });
+  mAdd('pin4_ec', 'Piñón de 4.ª, eje clutch (26 dientes)', 'FJA23641A1A00', 'main', MS.y, MS.z, TEX, 13, () => gearX(26, 1.704, 9, 17, 10.5));
   mAdd('buje4_ec', 'Buje del piñón de 4.ª, eje clutch', 'FJA23643A0A00', 'main', MS.y, MS.z, TEX, 13, () => rX(10.5, 8, 9, 17, 0, 0), { mat: 'bronze', ex: [gx(13), 85, -70] });
-  mAdd('pin5_ec', 'Piñón de 5.ª, eje clutch', 'FJA23651A1A00', 'main', MS.y, MS.z, TEX, -13, () => gearX(24, 2, -17, -9, 10.5));
+  mAdd('pin5_ec', 'Piñón de 5.ª, eje clutch (28 dientes)', 'FJA23651A1A00', 'main', MS.y, MS.z, TEX, -13, () => gearX(28, 1.704, -17, -9, 10.5));
   mAdd('buje5_ec', 'Buje del piñón de 5.ª, eje clutch', 'FJA23652A0A00', 'main', MS.y, MS.z, TEX, -13, () => merge(rX(10.5, 8, -17, -13.1, 0, 0), rX(10.5, 8, -12.9, -9, 0, 0)), { mat: 'bronze', q: 2, ex: [gx(-13), 85, -70] });
   mAdd('pin_seg_ec', 'Pin de seguridad, eje clutch', 'FJA23672A0A00', 'main', MS.y, MS.z, TEX, 0, () => merge(tr(aX(torus(8.9, 0.8, 6, 18, 5.6)), -8.4, 0, 0), tr(aX(torus(8.9, 0.8, 6, 18, 5.6)), 17.7, 0, 0)), { mat: 'dark', q: 2, ex: [0, 110, -70], note: 'Seguros (circlips): con el filo vivo hacia el lado que no recibe carga.' });
   mAdd('aran_ec_a', 'Arandela de caja, eje clutch', 'FJA23674A0A00', 'main', MS.y, MS.z, TEX, 34, () => rX(13, 8.2, 30.2, 31.2, 0, 0), { mat: 'bolt' });
@@ -334,16 +334,16 @@
     note: 'En su punta izquierda va el piñón de salida de la cadena.',
     build: () => mesh(merge(cX(10, -64, 32, CS.y, CS.z), cX(8.5, 32, 44, CS.y, CS.z), tr(gearX(20, 1.05, 6, 20, 0, 0.9), 0, CS.y, CS.z), tr(gearX(20, 1.05, -20, -6, 0, 0.9), 0, CS.y, CS.z), tr(gearX(18, 1.15, -64, -52, 0, 0.9), 0, CS.y, CS.z)), 'steel')
   });
-  mAdd('pin1_es', 'Piñón de 1.ª, eje de salida', 'FJA23711A0A00', 'c1', CS.y, CS.z, CEX, 26, () => gearX(34, 2, 22, 30, 12));
+  mAdd('pin1_es', 'Piñón de 1.ª, eje de salida (40 dientes)', 'FJA23711A0A00', 'c1', CS.y, CS.z, CEX, 26, () => gearX(40, 1.736, 22, 30, 12));
   mAdd('buje1_es', 'Buje del piñón de 1.ª, eje de salida', 'FJA23712A0Z02', 'c1', CS.y, CS.z, CEX, 26, () => rX(12, 10, 22, 30, 0, 0), { mat: 'bronze', ex: [gx(26), -85, -175] });
-  mAdd('pin2_es', 'Piñón de 2.ª, eje de salida', 'FJA23721A0A00', 'c2', CS.y, CS.z, CEX, -26, () => gearX(30, 2, -30, -22, 12));
+  mAdd('pin2_es', 'Piñón de 2.ª, eje de salida (34 dientes)', 'FJA23721A0A00', 'c2', CS.y, CS.z, CEX, -26, () => gearX(34, 1.736, -30, -22, 12));
   add({
     id: 'buje_es', n: 'Buje de piñón, eje de salida', ref: 'FJA23722A0A00', q: 2, fig: 10, sys: 'caja', ex: [0, -85, -175],
     build: () => [sx(mesh(rX(12, 10, -30, -22, CS.y, CS.z), 'bronze'), [gx(-26), 0, 0]), mesh(rX(12, 10, -4, 4, CS.y, CS.z), 'bronze')]
   });
-  mAdd('pin3_es', 'Piñón de 3.ª, eje de salida', 'FJA23731A1A00', 'c3', CS.y, CS.z, CEX, 0, () => gearX(27, 2, -4, 4, 12));
-  mAdd('pin4_es', 'Piñón de 4.ª, eje de salida', 'FJA23741A1A00', 'c4', CS.y, CS.z, CEX, 13, () => merge(gearX(24, 2, 9, 17, 10.6), collar(17, 22, 10.6)), { note: 'Deslizante: lo mueve una horquilla.' });
-  mAdd('pin5_es', 'Piñón de 5.ª, eje de salida', 'FJA23751A1A00', 'c5', CS.y, CS.z, CEX, -13, () => merge(gearX(22, 2, -17, -9, 10.6), collar(-22, -17, 10.6)), { note: 'Deslizante: lo mueve una horquilla.' });
+  mAdd('pin3_es', 'Piñón de 3.ª, eje de salida (30 dientes)', 'FJA23731A1A00', 'c3', CS.y, CS.z, CEX, 0, () => gearX(30, 1.736, -4, 4, 12));
+  mAdd('pin4_es', 'Piñón de 4.ª, eje de salida (28 dientes)', 'FJA23741A1A00', 'c4', CS.y, CS.z, CEX, 13, () => merge(gearX(28, 1.704, 9, 17, 10.6), collar(17, 22, 10.6)), { note: 'Deslizante: lo mueve una horquilla.' });
+  mAdd('pin5_es', 'Piñón de 5.ª, eje de salida (26 dientes)', 'FJA23751A1A00', 'c5', CS.y, CS.z, CEX, -13, () => merge(gearX(26, 1.704, -17, -9, 10.6), collar(-22, -17, 10.6)), { note: 'Deslizante: lo mueve una horquilla.' });
   add({
     id: 'pin_seg_es', n: 'Pin de seguridad, eje de salida', ref: 'FJA23772A0A00', fig: 10, sys: 'caja', ex: [0, -110, -175],
     build: () => mesh(tr(aX(torus(10.8, 0.8, 6, 18, 5.6)), 4.6, CS.y, CS.z), 'dark')
