@@ -5,10 +5,13 @@
   M.SYS = [
     ['tapa', 'Tapa de culata'], ['culata', 'Culata y válvulas'], ['dist', 'Distribución'], ['cil', 'Cilindro y pistón'],
     ['cig', 'Cigüeñal'], ['carc', 'Carcasas'], ['caja', 'Caja de 4 cambios'], ['sel', 'Selector de cambios'],
-    ['clu', 'Clutch'], ['lub', 'Lubricación'], ['cubd', 'Cubiertas'], ['enc', 'Volante y encendido'], ['crank', 'Pedal crank']
+    ['clu', 'Clutch'], ['lub', 'Lubricación'], ['cubd', 'Cubiertas'], ['enc', 'Volante y encendido'], ['crank', 'Pedal crank'],
+    ['chasis', 'Chasis y gatos'], ['susd', 'Suspensión delantera'], ['sust', 'Suspensión trasera'], ['ruedas', 'Ruedas'], ['frenos', 'Frenos'], ['trans', 'Cadena y sprocket'],
+    ['adm', 'Carburador y filtro'], ['esc', 'Escape'], ['mandos', 'Manubrio y cables'], ['elec', 'Parte eléctrica'], ['carro', 'Carrocería']
   ];
-  M.XRAY = ['carc_izq', 'carc_der', 'cub_clutch', 'cub_volante', 'cub_cadena', 'cilindro', 'culata', 'tapa_culata', 'junta_cub_clutch', 'volante'];
-  M.STAGES = ['Carcasa izquierda', 'Cierre de carcasas', 'Lado derecho', 'Lado izquierdo', 'Pistón y cilindro', 'Culata', 'Tiempo y cierre'];
+  M.XRAY = ['carc_izq', 'carc_der', 'cub_clutch', 'cub_volante', 'cub_cadena', 'cilindro', 'culata', 'tapa_culata', 'junta_cub_clutch', 'volante', 'tanque', 'tapas_laterales', 'sillin', 'cubierta_stop', 'guardacadena', 'filtro_aire'];
+  M.STAGES = ['Carcasa izquierda', 'Cierre de carcasas', 'Lado derecho', 'Lado izquierdo', 'Pistón y cilindro', 'Culata', 'Tiempo y cierre',
+    'Chasis y suspensión', 'Motor al chasis', 'Ruedas y frenos', 'Admisión y escape', 'Mandos y cables', 'Parte eléctrica', 'Carrocería'];
 
   M.STEPS = [
     { e: 0, v: 'derArriba', t: 'Carcasa izquierda al banco', d: 'Limpia y soplada, acostada sobre su cara exterior. Todo lo de adentro se monta sobre ella.', ids: ['carc_izq'] },
@@ -58,6 +61,32 @@
     { e: 6, v: 'atrasDer', t: 'Múltiple de admisión', d: 'Junta y O-ring nuevos. Si entra aire por aquí, el ralentí no se deja cuadrar.', ids: ['multiple'] },
     { e: 6, v: 'frenteIzq', t: 'Bujía', d: 'Bujía Champion P-RZ9HC a mano hasta asentar. La bobina de alta, el C.D.I. y el regulador se montan con el chasis.', ids: ['bujia'] },
     { e: 6, v: 'izq', t: 'Cubierta de la cadena', d: 'Se pone con el motor ya en el chasis y la cadena montada sobre el piñón de salida.', ids: ['cub_cadena'] },
-    { e: 6, v: 'iso', t: 'Aceite y primer arranque', d: 'Echa el aceite por el tapón hasta la marca del visor. Gira el motor varias vueltas con el pedal antes de encenderlo, y luego revisa fugas y ralentí.', ids: [] }
+    { e: 6, v: 'iso', t: 'Aceite y primer arranque', d: 'Echa el aceite por el tapón hasta la marca del visor. Gira el motor varias vueltas con el pedal antes de encenderlo, y luego revisa fugas y ralentí.', ids: [] },
+
+    { e: 7, v: 'iso', t: 'Chasis al banco', d: 'Limpio, sobre un banco o caballete firme. Revisa que no tenga golpes ni fisuras en las soldaduras.', ids: ['chasis'] },
+    { e: 7, v: 'frenteIzq', t: 'Cunas de dirección', d: 'Cunas a presión en el tubo de dirección y canastillas engrasadas.', ids: ['cunas_direccion'] },
+    { e: 7, v: 'frenteIzq', t: 'Espiga y tijeras', d: 'La espiga sube por el tubo de dirección; arriba la cabeza espiga y la tuerca. Debe girar suave, sin juego ni puntos duros.', ids: ['espiga', 'tuerca_espiga'] },
+    { e: 7, v: 'frenteIzq', t: 'Suspensión delantera', d: 'Cada telescópico armado en el banco: tubo, resorte, camisa, retenedor y guardapolvo, con su aceite. Entran por las tijeras a la misma altura.', ids: ['tubos_telescopicos', 'resortes_susp', 'camisas_telescopico', 'retenes_telesc', 'tapones_telesc'] },
+    { e: 7, v: 'atrasDer', t: 'Brazo oscilante', d: 'Con sus bujes y caucho. El pasador entra engrasado y se aprieta con el brazo libre de subir y bajar.', ids: ['brazo_oscilante', 'pasador_brazo'] },
+    { e: 7, v: 'atrasDer', t: 'Amortiguadores', d: 'Los dos en la misma posición de ajuste, con sus bujes, arandelas y tuercas de 12 mm.', ids: ['amortiguadores', 'resortes_amort', 'tuercas_amort'] },
+    { e: 7, v: 'iso', t: 'Reposapiés y gatos', d: 'Gato central con sus resortes, gato lateral y reposapiés. Con el gato central la moto queda parada para seguir.', ids: ['gato_central', 'gato_lateral', 'reposapie', 'reposapie_pasajero'] },
+    { e: 8, v: 'der', t: 'Motor al chasis', d: 'Entre dos personas. Primero los soportes delanteros, luego los superiores, con todos los tornillos puestos antes de apretar.', ids: ['soportes_motor', 'torn_soportes'] },
+    { e: 9, v: 'frenteIzq', t: 'Campana y rueda delantera', d: 'Balineras y retenes en la campana, porta bandas con sus bandas y el piñón del velocímetro. El eje entra con la rueda centrada en la suspensión.', ids: ['campana_del', 'porta_bandas_del', 'pin_velocimetro', 'rin_del', 'radios', 'llanta_del', 'eje_rueda_del'] },
+    { e: 9, v: 'atrasIzq', t: 'Campana y rueda trasera', d: 'Cauchos de la campana, porta sprocket con su balinera y el sprocket de 47 dientes. Plato porta bandas con bandas y levas.', ids: ['campana_tras', 'porta_sprocket', 'sprocket', 'porta_bandas_tras', 'rin_tras', 'llanta_tras', 'eje_rueda_tras'] },
+    { e: 9, v: 'atrasIzq', t: 'Cadena', d: 'Cadena 428 de 114 eslabones con la unión: el clip abierto mira hacia atrás. Tensores parejos a los dos lados.', ids: ['cadena', 'tensores_cadena', 'guardacadena'] },
+    { e: 9, v: 'der', t: 'Freno trasero', d: 'Pedal con su resorte, varilla y tuerca de ajuste, y la varilla de torque. El pedal debe tener juego antes de frenar.', ids: ['pedal_freno', 'varilla_freno', 'varilla_torque'] },
+    { e: 10, v: 'atrasDer', t: 'Carburador', d: 'Insulador y anillo nuevos en el múltiple. Carburador derecho, con la flota y la aguja revisadas.', ids: ['carburador', 'kit_carburador', 'tapa_carburador', 'tps', 'iman_gato'] },
+    { e: 10, v: 'atrasDer', t: 'Filtro de aire', d: 'Caja con su junta y conducto al carburador. Elemento limpio y seco.', ids: ['filtro_aire', 'elemento_filtro', 'herrajes_filtro'] },
+    { e: 10, v: 'der', t: 'Escape', d: 'Junta nueva en la culata. Tuercas a mano primero, luego el soporte trasero, y al final se aprietan las de la culata.', ids: ['silenciador', 'tuercas_escape', 'cubierta_escape'] },
+    { e: 11, v: 'frente', t: 'Manubrio', d: 'Con sus antivibrantes y abrazaderas. Manillares, carretel del acelerador y levas.', ids: ['manubrio', 'antivib_manubrio', 'manillar_izq', 'carretel'] },
+    { e: 11, v: 'frente', t: 'Cables', d: 'Recorridos sin dobleces fuertes. Al girar el manubrio de lado a lado, el acelerador no debe subir el ralentí.', ids: ['cables'] },
+    { e: 12, v: 'frente', t: 'Comandos y swiches', d: 'Comandos izquierdo y derecho, swiche del stop delantero y swiche de encendido.', ids: ['comandos', 'swiche_stop_del', 'swiche_encendido'] },
+    { e: 12, v: 'atrasDer', t: 'Encendido', d: 'Bobina de alta con su capuchón en la bujía, C.D.I. y regulador.', ids: ['bobina_alta', 'cdi', 'regulador', 'electricos'] },
+    { e: 12, v: 'frente', t: 'Farola, velocímetro y pito', d: 'Farola con su bombillo de 35/35 W y carenaje, velocímetro con sus bombillos y el pito.', ids: ['farola', 'carenaje', 'velocimetro', 'pito'] },
+    { e: 12, v: 'atras', t: 'Stop, direccionales y porta placa', d: 'Stop de 10/5 W y direccionales de 10 W. Prueba todas las luces antes de cerrar.', ids: ['stop', 'direccionales', 'porta_placa'] },
+    { e: 13, v: 'iso', t: 'Guardabarros', d: 'Delantero con su soporte y abrazadera; trasero con guardapolvo y antivibrante.', ids: ['guardabarro_del', 'guardabarro_tras', 'cubierta_stop'] },
+    { e: 13, v: 'iso', t: 'Tanque', d: 'Sobre sus antivibrantes. Grifo con empaque nuevo y manguera al carburador; medidor de gasolina conectado.', ids: ['antivib_tanque', 'tanque', 'tapa_tanque', 'grifo', 'medidor_gasolina'] },
+    { e: 13, v: 'iso', t: 'Tapas, sillín y parrilla', d: 'Tapas laterales, estuche de herramientas, sillín y parrilla trasera.', ids: ['tapas_laterales', 'estuche', 'sillin', 'parrilla'] },
+    { e: 13, v: 'iso', t: 'Espejos y calcomanías', d: 'Espejos ajustados desde la posición de manejo. Al final, las calcomanías.', ids: ['espejos', 'calcomanias'] },
   ];
 })();

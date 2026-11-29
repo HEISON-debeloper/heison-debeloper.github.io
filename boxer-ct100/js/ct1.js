@@ -10,7 +10,7 @@
   /* Diámetro 53 x carrera 45 (manual del propietario Bajaj Boxer 100). Distancias entre ejes elegidas para que
      engranen los dientes del catálogo; el catálogo no trae medidas de las carcasas. */
   const K = (M.K = {
-    R: 22.5, ROD: 90, BORE: 53, DECK: 58, CYLTOP: 132, HTOP: 186, CAMY: 163, TILT: 15,
+    R: 22.5, ROD: 90, BORE: 53, DECK: 58, CYLTOP: 132, HTOP: 186, CAMY: 163, TILT: 0, ETILT: 15,
     MS: { y: 10, z: -71.3 }, PU: { y: -52, z: 25 }, DR: { y: -62, z: -80 }, SH: { y: -80, z: -34 }, KS: { y: -50, z: -146 }
   });
   K.CS = { y: K.MS.y - 35.36, z: K.MS.z - 35.36 };
@@ -58,7 +58,10 @@
     const root = new T.Group();
     root.name = def.id;
     const res = def.build();
-    (Array.isArray(res) ? res : [res]).forEach((o) => o && root.add(o));
+    /* las piezas del motor se dibujan en el sistema del motor y aquí se inclinan como van en el chasis */
+    const host = def.bike ? root : new T.Group();
+    if (!def.bike) { host.rotation.x = K.ETILT * D; root.add(host); }
+    (Array.isArray(res) ? res : [res]).forEach((o) => o && host.add(o));
     root.traverse((o) => { if (o.isMesh) { o.userData.pid = def.id; o.userData.base = o.material; } });
     const p = Object.assign({ q: 1, ex: [0, 0, 0] }, def, { root, subs: [], state: 'in' });
     delete p.build;

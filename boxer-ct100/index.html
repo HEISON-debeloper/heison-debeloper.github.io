@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motor Boxer CT100 en 3D</title>
+<title>Boxer CT100 en 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -145,7 +145,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 <body>
 <div id="app">
   <header class="bar">
-    <div class="brand"><b>Boxer <i>CT100</i></b><span>Motor 99,27 cc · despiece 3D</span></div>
+    <div class="brand"><b>Boxer <i>CT100</i></b><span>Moto completa · despiece 3D</span></div>
     <div class="pills"><button class="pill ic" id="btnInfo" type="button" aria-haspopup="dialog" aria-label="Datos del modelo y fuentes" title="Datos del modelo y fuentes">i</button><button class="pill" id="btnParts" type="button" aria-haspopup="dialog">Piezas <em id="cntOut" hidden></em></button></div>
   </header>
   <nav class="modes" aria-label="Modo">
@@ -209,14 +209,13 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
     <div class="dh"><h2>Datos del modelo</h2><button class="x" id="iClose" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
     <div class="doc">
       <h3>Qué es</h3>
-      <p>Un modelo didáctico del motor de la Bajaj Boxer CT100: monocilíndrico de 99,27 cc (53 × 45 mm), eje de levas en culata, 4 cambios y arranque de pedal. Trae <span id="iRefs"></span> referencias de las figuras de motor del catálogo de partes de Auteco, <span id="iUnits"></span> piezas contando las repetidas.</p>
-      <p>Es la primera etapa de la moto completa: después vienen chasis, suspensión, frenos, parte eléctrica y carrocería.</p>
+      <p>Un modelo didáctico de la Bajaj Boxer CT100 completa: motor de 99,27 cc (53 × 45 mm) con 4 cambios, chasis, suspensiones, ruedas, frenos de tambor, carburador, escape, parte eléctrica y carrocería. Trae <span id="iRefs"></span> referencias del catálogo de partes de Auteco, <span id="iUnits"></span> piezas contando las repetidas.</p>
       <h3>Qué no es</h3>
       <p>No sale de planos de fábrica. Las formas y la ubicación exacta de cada pieza son aproximadas: sirven para entender qué pieza es, dónde va y en qué orden se monta, no para tomar medidas.</p>
-      <p>Algunas piezas pequeñas se muestran agrupadas en una sola ficha con todas sus referencias. Donde el catálogo no dice dónde va una pieza, su ficha lo avisa.</p>
+      <p>El chasis no aparece en el catálogo porque lleva el número grabado y no se vende suelto; su forma es aproximada. Algunas piezas pequeñas se muestran agrupadas en una sola ficha con todas sus referencias. Donde el catálogo no dice dónde va una pieza, su ficha lo avisa.</p>
       <h3>De dónde salen los datos</h3>
       <p>Referencias y cantidades: catálogo de partes Auteco «Union Boxer CT 100», agosto de 2017, columna CT 100 TEC (desde marzo de 2006).</p>
-      <p>Diámetro, carrera y cilindrada: manual del propietario Bajaj Boxer 100. Dientes de la caja: catálogo de Auteco. Relación primaria 75/21 y final 43/14: ficha técnica Bajaj de la CT100.</p>
+      <p>Diámetro, carrera, cilindrada, distancia entre ejes (1235 mm), llantas y frenos: manual del propietario y ficha técnica Bajaj Boxer 100 / CT100. Dientes de la caja: catálogo de Auteco. Relación primaria 75/21 y final 43/14: ficha técnica Bajaj de la CT100.</p>
       <p>Este modelo no trae aprietes ni holguras de válvulas: confírmalos en el manual de servicio o con tu distribuidor.</p>
       <p><a href="https://blog.auteco.com.co/wp-content/uploads/2018/11/MANUAL-DE-PARTES-UNION-BOXER-CT-100-AGOSTO-2017.pdf" rel="noopener">Abrir el catálogo de partes de Auteco (PDF)</a></p>
     </div>
@@ -229,6 +228,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 <script src="js/geo.js"></script>
 <script src="js/ct1.js"></script>
 <script src="js/ct2.js"></script>
+<script src="js/ct3.js"></script>
 <script src="js/ctsteps.js"></script>
 <script src="js/app.js"></script>
 </body>
