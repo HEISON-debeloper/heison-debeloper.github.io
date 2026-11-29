@@ -166,13 +166,26 @@ const TR = {"caseOut":[[89.1,50.0],[84.0,55.4],[77.7,57.3],[68.6,65.2],[61.6,70.
   }
   K.resample = resample; K.innerOf = innerOf;
   /* cárter: el contorno trazado en la figura 8, con una cuna arriba donde se asienta el motor de arranque */
-  const OC = (K.outCase = TR.caseCore);
+  /* agranda un contorno donde haga falta para que cubra por completo los piñones que guarda (círculos [z, y, r]) */
+  function enclose(out, circles) {
+    return resample(out, 240).map((q) => {
+      let r = q;
+      circles.forEach((c) => {
+        const dz = r[0] - c[0], dy = r[1] - c[1], d = Math.hypot(dz, dy) || 1;
+        if (d < c[2]) r = [c[0] + (dz / d) * c[2], c[1] + (dy / d) * c[2]];
+      });
+      return r;
+    });
+  }
+  K.enclose = enclose;
+  const OC = (K.outCase = enclose(TR.caseCore, [[0, 0, 56], [MS.z, MS.y, 34], [CS.z, CS.y, 44], [BA.z, BA.y, 38]]));
   const outA = (K.outA = OC), outB = (K.outB = OC);
   const ocIn = innerOf(OC, 5.5, 200);
   /* cubierta de la volante: envuelve la volante, el piñón reductor y la punta del motor de arranque */
   const outLC = (K.outLC = resample(hullCircles([[0, 0, 69], [ID.z, ID.y, 38], [ST.z, ST.y, 21]], 40), 150));
   /* cubierta del clutch: trazada sobre la vista de frente de la figura 4 */
-  const outRC = (K.outRC = TR.rcOut);
+  /* la cubierta del clutch tiene que tapar toda la corona del clutch y los piñones del lado derecho */
+  const outRC = (K.outRC = enclose(TR.rcOut, [[MS.z, MS.y, 69], [0, 0, 44], [BA.z, BA.y, 40]]));
   function rimPts(out, n, d, t0) {
     const o2 = offsetClosed(out, -d), res = [];
     for (let i = 0; i < n; i++) res.push(o2[Math.floor(((i + (t0 || 0.5)) / n) * o2.length) % o2.length]);
